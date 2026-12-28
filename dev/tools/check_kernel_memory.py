@@ -109,7 +109,8 @@ OWN: tuple[tuple[str, str, str], ...] = (
     ),
     (
         "block_indexer_select block_indexer_select_codes block_indexer_select_small"
-        " block_indexer_select_tree block_indexer_select_tree_small",
+        " block_indexer_select_tree block_indexer_select_tree_small"
+        " block_indexer_select_sbox_fine_tree",
         "mask",
         "a threadgroup has its row's bitmap to itself",
     ),
