@@ -1,0 +1,18 @@
+version: 2.1
+jobs:
+  build:
+    macos:
+      xcode: "26.4.1"
+    resource_class: m4pro.medium
+    steps:
+      - checkout
+      - run: xcodebuild -version && xcrun --find metal && xcrun --find metallib
+      - run: make -j2
+      - run: make dmg RELEASE_VERSION=0.0.1
+      - store_artifacts:
+          path: dist/Splash-0.0.1.dmg
+workflows:
+  build-workflow:
+    jobs:
+      - build
+                
