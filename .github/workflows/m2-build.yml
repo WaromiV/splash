@@ -1,0 +1,21 @@
+name: M2 CI Build
+on:
+  push:
+    branches: [m2-ci-build]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build engine
+        run: make -j2
+      - name: Package disk image
+        run: make dmg RELEASE_VERSION=0.0.1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: splash-m2
+          path: dist/Splash-*.dmg
+          if-no-files-found: error
